@@ -1,6 +1,6 @@
 # Simple Legal Contract Analyzer
 # Analyzes contracts, extracts key clauses, and provides summaries
-
+ 
 # Install required libraries
 !pip install transformers python-docx PyMuPDF nltk
 
