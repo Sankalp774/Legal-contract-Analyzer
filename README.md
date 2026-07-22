@@ -1,80 +1,108 @@
 # Legal Contract Analyzer
 
-Educational **NLP tool** that turns a contract PDF/DOCX/PPTX into:
+**Applied NLP system** for educational contract analysis:
 
-1. Extracted plain text  
-2. An AI **summary** (BART)  
-3. **Heuristic clause highlights** (regex: parties, term, payment, obligations)  
-4. **Study questions** (FLAN-T5)  
-5. Optional **answer evaluation** (BERTScore)
+```text
+PDF/DOCX/PPTX/TXT
+    → extraction
+    → BART summarization (chunked)
+    → multi-field heuristic IE (parties, payment, liability, …)
+    → MiniLM semantic retrieval over chunks
+    → FLAN-T5 study questions
+    → optional BERTScore answer scoring
+```
 
-> **Not legal advice.** Demo / learning project for applied NLP.
+> **Not legal advice.** Research / portfolio demo with measurable pipeline stages.
 
-## Screenshots
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue)](#)
+[![Stack](https://img.shields.io/badge/stack-transformers%20%7C%20sentence--transformers%20%7C%20gradio-green)](#)
 
-Screenshots from the Gradio UI live in [`docs/screenshots/`](docs/screenshots/).
+## Why this is interview-grade
 
-## Tech stack
+| Signal recruiters look for | Where it is |
+|----------------------------|-------------|
+| End-to-end NLP product | `app/pipeline.py` + Gradio UI |
+| Hybrid retrieval (rules + embeddings) | `app/analyzer.py` + `app/semantic.py` |
+| Latency instrumentation | JSON meta panel / CLI dump |
+| Offline eval harness | `eval/run_eval.py` → `metrics/eval_report.json` |
+| Tests + Docker | `tests/`, `Dockerfile` |
+| Honest limitations | below |
 
-| Layer | Choice |
-|-------|--------|
-| UI | Gradio |
-| Summarization | `facebook/bart-large-cnn` |
-| Question generation | `google/flan-t5-base` |
-| Answer scoring | BERTScore (`bert-base-uncased`) |
-| Parsing | PyMuPDF, python-docx, python-pptx |
+## Architecture
+
+```text
+┌────────────┐   ┌─────────────┐   ┌──────────────────┐
+│  extract   │──▶│  summarize  │──▶│ heuristic clauses │
+└────────────┘   └─────────────┘   └────────┬─────────┘
+                                            │
+┌────────────┐   ┌─────────────┐            │
+│   QG       │◀──┤  semantic   │◀───────────┘
+│ (FLAN-T5)  │   │  MiniLM     │
+└────────────┘   └─────────────┘
+```
+
+## Quickstart
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+
+# UI
+python -m app.main
+
+# CLI JSON
+python -m app.main --cli samples/sample_nda.txt
+
+# Unit tests (no heavy models)
+pytest tests/ -q
+
+# Eval (downloads MiniLM once)
+python -m eval.run_eval
+```
+
+### Docker
+
+```bash
+docker build -t legal-analyzer .
+docker run --rm -p 7860:7860 legal-analyzer
+```
+
+## Models (configurable via env)
+
+| Role | Default | Env |
+|------|---------|-----|
+| Summarization | `facebook/bart-large-cnn` | `SUMMARIZER_MODEL` |
+| Question gen | `google/flan-t5-base` | `QG_MODEL` |
+| Embeddings | `sentence-transformers/all-MiniLM-L6-v2` | `EMBED_MODEL` |
+
+## Sample metrics (run `eval` to regenerate)
+
+On the included synthetic NDA, the harness reports:
+
+- **Clause-field recall** across 7 gold fields (heuristic hit rate)
+- Whether **liability** content ranks in semantic top-k
+
+See `metrics/eval_report.json` after running eval.
 
 ## Project layout
 
 ```text
-app/
-  main.py          # Gradio entrypoint
-  analyzer.py      # Extraction, summary, clauses, QG, eval
-scripts/
-  preprocess_data.py
+app/           # product code (config, pipeline, semantic, UI)
+samples/       # synthetic NDA for demos + eval
+eval/          # offline evaluation
+tests/         # unit tests (extraction/clauses)
+metrics/       # generated reports
+archive/       # original Colab history
 docs/screenshots/
-archive/           # Original Colab cell history (reference only)
-requirements.txt
 ```
-
-## Setup
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-```
-
-First run downloads Hugging Face model weights (needs network + disk).
-
-## Run
-
-```bash
-python -m app.main
-# or
-python app/main.py
-```
-
-Open the local Gradio URL, upload a sample contract, click **Analyze document**.
-
-## What I built (for recruiters)
-
-- End-to-end **document → NLP → UI** pipeline for a legaltech-style workflow  
-- Chunked summarization for long contracts  
-- Lightweight clause heuristics + generative Q&A for learning  
-- Clean package structure (was previously scattered Colab cells)
 
 ## Limitations
 
-- Clause extraction is **regex-based**, not a trained IE model  
-- Models are general-purpose, not fine-tuned on contracts  
-- Long PDFs are truncated for demo latency  
-- No production auth, storage, or compliance features
+- Heuristic IE ≠ trained NER/IE on CUAD-scale data  
+- Generative models are general-domain, not legal-finetuned  
+- Long PDFs are chunk-capped for latency  
+- No production auth, audit, or compliance certifications  
 
-## Archive
+## Author
 
-Original Google Colab experiments are preserved under `archive/` for history; the runnable app is under `app/`.
-
-## License
-
-MIT (if you add a LICENSE file) — educational use.
+Sankalp Sahu — Applied AI / NLP portfolio project.

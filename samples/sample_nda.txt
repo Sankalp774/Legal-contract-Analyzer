@@ -1,0 +1,24 @@
+NON-DISCLOSURE AGREEMENT
+
+This Non-Disclosure Agreement ("Agreement") is entered into as of 15/03/2025
+between Acme Research Labs Pvt. Ltd. ("Disclosing Party") and
+Nova Analytics LLC ("Receiving Party").
+
+1. Confidentiality. Receiving Party shall not disclose Confidential Information
+to any third party without prior written consent for a period of three (3) years.
+
+2. Obligations. Receiving Party shall use Confidential Information solely to
+evaluate a potential collaboration on applied machine learning systems.
+
+3. Payment. Upon execution, Acme shall pay a one-time diligence fee of $2,500.
+
+4. Termination. Either party may terminate this Agreement with thirty (30) days
+written notice. Upon termination, Receiving Party shall return or destroy all
+Confidential Information within ten (10) business days.
+
+5. Limitation of Liability. Neither party shall be liable for indirect or
+consequential damages arising from this Agreement, except in cases of willful
+misconduct or gross negligence. Indemnification applies to third-party IP claims.
+
+6. Governing Law. This Agreement shall be governed by the laws of the State of
+California, without regard to conflict of law principles.

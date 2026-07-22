@@ -1,5 +1,6 @@
 transformers>=4.36.0
 torch>=2.0.0
+sentence-transformers>=2.2.0
 gradio>=4.0.0
 PyMuPDF>=1.23.0
 python-docx>=1.1.0
@@ -8,3 +9,5 @@ bert-score>=0.3.13
 nltk>=3.8.0
 sentencepiece>=0.1.99
 protobuf>=3.20.0
+numpy>=1.24.0
+pytest>=7.4.0
