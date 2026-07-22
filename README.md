@@ -1,68 +1,80 @@
-# Legal Contract Analyzer by AI
-A smart legal document analysis tool that simplifies and streamlines the process of understanding legal contracts. This project uses NLP techniques to summarize, extract key clauses, generate questions, and evaluate answers, making it ideal for law students, professionals, and anyone dealing with complex legal texts.
+# Legal Contract Analyzer
 
+Educational **NLP tool** that turns a contract PDF/DOCX/PPTX into:
 
+1. Extracted plain text  
+2. An AI **summary** (BART)  
+3. **Heuristic clause highlights** (regex: parties, term, payment, obligations)  
+4. **Study questions** (FLAN-T5)  
+5. Optional **answer evaluation** (BERTScore)
 
-##Features
+> **Not legal advice.** Demo / learning project for applied NLP.
 
+## Screenshots
 
-✅ Contract Summarization – Automatically generate concise summaries of long legal documents.
+Screenshots from the Gradio UI live in [`docs/screenshots/`](docs/screenshots/).
 
-🧠 Clause Extraction – Identify important clauses like termination, confidentiality, indemnity, etc.
+## Tech stack
 
-❓ Question Generation – Generate MCQs, one-word answers, and long-form questions from legal documents.
+| Layer | Choice |
+|-------|--------|
+| UI | Gradio |
+| Summarization | `facebook/bart-large-cnn` |
+| Question generation | `google/flan-t5-base` |
+| Answer scoring | BERTScore (`bert-base-uncased`) |
+| Parsing | PyMuPDF, python-docx, python-pptx |
 
-📝 Answer Evaluation – Score user-provided answers using semantic similarity (BERTScore).
+## Project layout
 
-✍️ Auto-Correction – Provide improved versions of user answers using a text generation model.
+```text
+app/
+  main.py          # Gradio entrypoint
+  analyzer.py      # Extraction, summary, clauses, QG, eval
+scripts/
+  preprocess_data.py
+docs/screenshots/
+archive/           # Original Colab cell history (reference only)
+requirements.txt
+```
 
-🖼️ User Interface – Clean and minimal interface built using Gradio.
+## Setup
 
-💡 Use Case
+```bash
+python3 -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
 
+First run downloads Hugging Face model weights (needs network + disk).
 
-This tool is built to assist:
+## Run
 
-Law students for exam preparation.
+```bash
+python -m app.main
+# or
+python app/main.py
+```
 
-Legal professionals in quick contract review.
+Open the local Gradio URL, upload a sample contract, click **Analyze document**.
 
-Developers building legaltech solutions.
+## What I built (for recruiters)
 
-Educators creating assessment content from legal texts.
+- End-to-end **document → NLP → UI** pipeline for a legaltech-style workflow  
+- Chunked summarization for long contracts  
+- Lightweight clause heuristics + generative Q&A for learning  
+- Clean package structure (was previously scattered Colab cells)
 
-🧰 Tech Stack
+## Limitations
 
+- Clause extraction is **regex-based**, not a trained IE model  
+- Models are general-purpose, not fine-tuned on contracts  
+- Long PDFs are truncated for demo latency  
+- No production auth, storage, or compliance features
 
-Python
+## Archive
 
-Gradio – For the UI
+Original Google Colab experiments are preserved under `archive/` for history; the runnable app is under `app/`.
 
-Transformers (Hugging Face) – Summarization & text generation
+## License
 
-BERTScore – Answer evaluation
-
-PyMuPDF / PDFplumber – PDF parsing
-
-Scikit-learn / SpaCy / NLTK – NLP utilities
-
-PyMuPDF (fitz) – For parsing and extracting text from PDFs
-
-NLTK – For text preprocessing (tokenization, stopwords)
-
-Scikit-learn – For keyword extraction (TF-IDF based)
-
-Sentence Transformers – (If you used it) for semantic similarity 
-
-Torch – Backend for BERTScore and Transformer models
-
-TQDM – For progress bars 
-
-
-🤝 Contribution
-
-Pull requests are welcome! If you'd like to add features or fix bugs, feel free to fork the repo and submit a PR.
-
-📜 License
-
-This project is open source under the MIT License.
+MIT (if you add a LICENSE file) — educational use.
