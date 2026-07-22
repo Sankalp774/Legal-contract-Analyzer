@@ -1,7 +1,7 @@
 # Legal Contract Analyzer
 
-> **Academic stage:** **3rd year** Applied NLP · **Created:** April 2025  
-> **Learning focus:** Document AI · PDF/DOCX parsing · transformers summarization · heuristic IE · **semantic retrieval** (embeddings) · BERTScore · Gradio · eval harnesses
+> **Created:** (2025-04-01)  
+> **Latest update:** (2026-07-22) — Hybrid NLP pipeline + MiniLM semantic retrieval + Gradio app package
 
 ## About
 
