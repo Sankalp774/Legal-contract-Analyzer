@@ -1,7 +1,5 @@
 # Legal Contract Analyzer
 
-![Legal-contract-Analyzer project poster](docs/artwork/project-poster.png)
-
 > **Created:** (2025-04-01)  
 > **Latest update:** (2026-07-22) — Hybrid NLP pipeline + MiniLM semantic retrieval + Gradio app package
 
